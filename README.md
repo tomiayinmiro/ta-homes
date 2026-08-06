@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TA Homes
 
-## Getting Started
+Marketing site for TA Homes (RC 1501943) — Next.js App Router, TypeScript, Tailwind CSS v4. Built from the v1.0 project brief.
 
-First, run the development server:
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What's real vs. placeholder
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Everything in the spec is built and clickable, but the site currently runs on **local demo data**, not live content:
 
-## Learn More
+- **Content** lives in [`lib/content/data/`](lib/content/data/) (5 demo properties, neighbourhood copy, settings, FAQs, 2 journal posts, legal boilerplate). It's shaped exactly like the Sanity schemas in [`sanity/schemas/`](sanity/schemas/), so swapping to live CMS data later doesn't touch any page or component.
+- **Photography** is a styled placeholder (`components/placeholder-tile.tsx`) everywhere a real photo would go — galleries, floor plans, journal covers, the Instagram grid, the hero. No AI-generated photos were used (the image-generation account only had budget for 1–3 images, nowhere near the ~28 the site needs — see the conversation for the credit-check details). Swap-in is straightforward: each `ImageAsset` already carries the intended file path in `.src`, so replacing a `<PlaceholderTile />` with `<Image src={image.src} alt={image.alt} fill />` once a real file exists at that path is a one-line change per spot.
+- **Testimonials** are intentionally empty — the "hide section if empty" behavior from the spec is real and tested, not stubbed out.
+- **Contact form** posts to `app/api/contact/route.ts`, which validates and `console.log`s the enquiry. It does not send anywhere yet.
 
-To learn more about Next.js, take a look at the following resources:
+## Next steps before real launch
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Sanity.** Run `npx sanity init` (needs a free sanity.io account), point it at `sanity/schemas/`, and set `NEXT_PUBLIC_SANITY_PROJECT_ID` / `SANITY_DATASET` in `.env.local`. Then follow the comments at the top of `lib/content/index.ts` — each function has a GROQ query commented directly beneath it.
+2. **Real photography.** 8–15 photos per property, 1 floor plan, optional video walkthroughs (unlisted YouTube). Upload through Sanity once it's connected; `Property.videoUrl` is already wired to render an embed the moment it's set — no video URL exists today, so that section stays hidden rather than showing a fake one.
+3. **Deploy.** Push this repo to GitHub, import into Vercel (zero-config for Next.js), connect the custom domain.
+4. **Formspree or similar.** Swap `app/api/contact/route.ts` for a real send (Formspree or a Sanity-backed submission) — see the comment at the top of that file.
+5. **Fill in real business content:** current FX rate, FAQ answers, legal copy (privacy/terms are standard templates pending legal review), Instagram posts.
+6. **Analytics.** `@vercel/analytics` is wired into `app/layout.tsx` — it activates automatically once deployed to Vercel.
+7. **Lighthouse pass.** Not run in this environment (no Lighthouse CLI available) — run a real audit against the Vercel preview once deployed. Images are already served through `next/image` conventions (placeholder tiles today, real `<Image>` once photos land), semantic HTML and alt text are in place by construction.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` — routes, one folder per page in the sitemap
+- `components/` — shared UI (Nav, Footer, PropertyCard, Gallery, FaqAccordion, InquiryForm, etc.)
+- `lib/content/` — typed content layer + seed data (the CMS stand-in)
+- `lib/` — `whatsapp.ts`, `currency.ts`, `youtube.ts` helpers
+- `sanity/schemas/` — real Sanity schema definitions, not yet wired to a live project
