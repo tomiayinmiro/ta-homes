@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { ImageAsset } from "@/lib/content/types";
-import PlaceholderTile from "@/components/placeholder-tile";
+import SmartImage from "@/components/smart-image";
 
 export default function Gallery({ images }: { images: ImageAsset[] }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -17,7 +17,16 @@ export default function Gallery({ images }: { images: ImageAsset[] }) {
           onClick={() => setLightboxIndex(0)}
           className="relative block aspect-video w-full overflow-hidden rounded-xl bg-sand"
         >
-          <PlaceholderTile label="Main photo" caption={images[0]?.alt} className="absolute inset-0" />
+          <SmartImage
+            src={images[0]?.src ?? ""}
+            alt={images[0]?.alt ?? ""}
+            fill
+            priority
+            sizes="(min-width: 1024px) 1140px, 100vw"
+            className="absolute inset-0 object-cover"
+            placeholderLabel="Main photo"
+            placeholderCaption={images[0]?.alt}
+          />
         </button>
 
         {thumbnails.length > 0 && (
@@ -31,7 +40,14 @@ export default function Gallery({ images }: { images: ImageAsset[] }) {
                   onClick={() => setLightboxIndex(i + 1)}
                   className="relative aspect-square overflow-hidden rounded-lg bg-sand"
                 >
-                  <PlaceholderTile caption={`Photo ${i + 2}`} className="absolute inset-0" />
+                  <SmartImage
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="120px"
+                    className="absolute inset-0 object-cover"
+                    placeholderCaption={`Photo ${i + 2}`}
+                  />
                   {isLast && (
                     <span className="absolute inset-0 flex items-center justify-center bg-ink/60 text-sm font-medium text-bone">
                       +{extraCount} more
@@ -82,7 +98,14 @@ function Lightbox({
       </button>
 
       <div className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-xl bg-ink/40">
-        <PlaceholderTile caption={image.alt} className="absolute inset-0 text-bone [&_span]:text-bone/60 [&_svg]:text-bone/40" />
+        <SmartImage
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes="100vw"
+          className="absolute inset-0 object-contain"
+          placeholderCaption={image.alt}
+        />
       </div>
 
       <div className="mt-4 flex items-center gap-6 text-bone">

@@ -33,7 +33,13 @@ export const properties: Property[] = [
     mapCoords: { lat: 9.1, lng: 7.4667 },
     priceNaira: 95_000_000,
     paymentPlan: "40% down, balance over 12 months",
-    gallery: gallery("katampe-rise", 4, "Katampe Rise"),
+    gallery: [
+      { src: "/images/properties/katampe-rise/gallery-1.png", alt: "Katampe Rise — exterior and pool at dusk" },
+      { src: "/images/properties/katampe-rise/gallery-2.png", alt: "Katampe Rise — living room" },
+      { src: "/images/properties/katampe-rise/gallery-3.png", alt: "Katampe Rise — kitchen" },
+      { src: "/images/properties/katampe-rise/gallery-4.png", alt: "Katampe Rise — bathroom" },
+      { src: "/images/properties/katampe-rise/gallery-5.png", alt: "Katampe Rise — entrance hall and staircase" },
+    ],
     floorPlan: { src: "/images/properties/katampe-rise/floorplan.jpg", alt: "Katampe Rise floor plan" },
     shortDescription:
       "Four bedrooms on a quiet street in Katampe, with long views over the city and room to grow.",

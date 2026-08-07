@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/container";
 import Button from "@/components/button";
@@ -13,7 +14,15 @@ export default function HomePage() {
 
   return (
     <div>
-      <section className="relative flex min-h-[85vh] items-end overflow-hidden bg-[linear-gradient(160deg,#E4D9C4_0%,#9B5A3C_55%,#16130E_100%)]">
+      <section className="relative flex min-h-[85vh] items-end overflow-hidden">
+        <Image
+          src="/images/hero/hero.jpg"
+          alt="A TA Homes property at dusk"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
         <Container className="relative pb-16 pt-32 text-bone md:pb-24">
           <p className="label-caps text-xs text-bone/70">Abuja, Nigeria</p>
