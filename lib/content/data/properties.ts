@@ -31,7 +31,7 @@ export const properties: Property[] = [
     ],
     neighbourhood: "katampe",
     mapCoords: { lat: 9.1, lng: 7.4667 },
-    priceNaira: 95_000_000,
+    priceNaira: 100_000_000,
     paymentPlan: "40% down, balance over 12 months",
     gallery: [
       { src: "/images/properties/katampe-rise/gallery-1.png", alt: "Katampe Rise — exterior and pool at dusk" },
