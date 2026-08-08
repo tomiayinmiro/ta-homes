@@ -148,7 +148,13 @@ export const properties: Property[] = [
     mapCoords: { lat: 9.0932, lng: 7.4898 },
     priceNaira: 88_000_000,
     paymentPlan: "40% down, balance over 12 months",
-    gallery: gallery("maitama-court", 4, "Maitama Court"),
+    gallery: [
+      { src: "/images/properties/maitama-court/gallery-1.png", alt: "Maitama Court — street exterior at dusk" },
+      { src: "/images/properties/maitama-court/gallery-2.png", alt: "Maitama Court — bedroom" },
+      { src: "/images/properties/maitama-court/gallery-3.png", alt: "Maitama Court — study" },
+      { src: "/images/properties/maitama-court/gallery-4.png", alt: "Maitama Court — kitchen" },
+      { src: "/images/properties/maitama-court/gallery-5.png", alt: "Maitama Court — formal dining room" },
+    ],
     floorPlan: { src: "/images/properties/maitama-court/floorplan.jpg", alt: "Maitama Court floor plan" },
     shortDescription: "Four bedrooms on a tree-lined Maitama street — the address that holds its value.",
     longDescription: [
