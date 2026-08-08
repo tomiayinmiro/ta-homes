@@ -71,7 +71,13 @@ export const properties: Property[] = [
     mapCoords: { lat: 9.0765, lng: 7.4165 },
     priceNaira: 62_000_000,
     paymentPlan: "30% down, balance over 9 months",
-    gallery: gallery("jabi-waterview", 4, "Jabi Waterview"),
+    gallery: [
+      { src: "/images/properties/jabi-waterview/gallery-1.png", alt: "Jabi Waterview — aerial view over Jabi Lake at dusk" },
+      { src: "/images/properties/jabi-waterview/gallery-2.png", alt: "Jabi Waterview — living room" },
+      { src: "/images/properties/jabi-waterview/gallery-3.png", alt: "Jabi Waterview — kitchen" },
+      { src: "/images/properties/jabi-waterview/gallery-4.png", alt: "Jabi Waterview — bedroom" },
+      { src: "/images/properties/jabi-waterview/gallery-5.png", alt: "Jabi Waterview — bathroom" },
+    ],
     floorPlan: { src: "/images/properties/jabi-waterview/floorplan.jpg", alt: "Jabi Waterview floor plan" },
     shortDescription:
       "Three bedrooms minutes from Jabi Lake, close to schools, the mall, and the gym you'll actually use.",
