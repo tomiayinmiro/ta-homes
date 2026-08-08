@@ -110,7 +110,13 @@ export const properties: Property[] = [
     mapCoords: { lat: 9.0402, lng: 7.5222 },
     priceNaira: 100_000_000,
     paymentPlan: "50% down, balance over 12 months",
-    gallery: gallery("guzape-hill-house", 4, "Guzape Hill House"),
+    gallery: [
+      { src: "/images/properties/guzape-hill-house/gallery-1.png", alt: "Guzape Hill House — aerial exterior at dusk" },
+      { src: "/images/properties/guzape-hill-house/gallery-2.png", alt: "Guzape Hill House — living room" },
+      { src: "/images/properties/guzape-hill-house/gallery-3.png", alt: "Guzape Hill House — kitchen" },
+      { src: "/images/properties/guzape-hill-house/gallery-4.png", alt: "Guzape Hill House — bedroom" },
+      { src: "/images/properties/guzape-hill-house/gallery-5.png", alt: "Guzape Hill House — bathroom" },
+    ],
     floorPlan: { src: "/images/properties/guzape-hill-house/floorplan.jpg", alt: "Guzape Hill House floor plan" },
     shortDescription:
       "Five bedrooms on the Guzape hillside, with panoramic views and the kind of privacy that's hard to find in the city.",
