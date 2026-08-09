@@ -3,13 +3,6 @@
 // Photography is AI-generated placeholder — swap for the real shoot before launch.
 import type { Property } from "../types";
 
-function gallery(slug: string, count: number, alt: string) {
-  return Array.from({ length: count }, (_, i) => ({
-    src: `/images/properties/${slug}/gallery-${i + 1}.jpg`,
-    alt: `${alt} — photo ${i + 1}`,
-  }));
-}
-
 export const properties: Property[] = [
   {
     name: "Katampe Rise",
@@ -167,30 +160,38 @@ export const properties: Property[] = [
   {
     name: "Wuse Central",
     slug: "wuse-central",
-    type: "apartment",
+    type: "villa",
     status: "available",
-    bedrooms: 2,
-    bathrooms: 2,
-    size: 110,
+    bedrooms: 5,
+    bathrooms: 6,
+    size: 480,
     features: [
       "24hr power",
-      "Secure building",
-      "Built-in wardrobes",
+      "Private pool",
+      "Outdoor kitchen & dining deck",
+      "Home library / study",
+      "CCTV & gated entrance",
+      "3-car driveway",
+      "Primary suite with pool view",
       "Fitted kitchen",
-      "On-site parking",
-      "Balcony",
     ],
     neighbourhood: "wuse",
     mapCoords: { lat: 9.0643, lng: 7.483 },
-    priceNaira: 50_000_000,
-    paymentPlan: "30% down, balance over 6 months",
-    gallery: gallery("wuse-central", 4, "Wuse Central"),
+    priceNaira: 97_000_000,
+    paymentPlan: "40% down, balance over 12 months",
+    gallery: [
+      { src: "/images/properties/wuse-central/gallery-1.png", alt: "Wuse Central — entrance and driveway" },
+      { src: "/images/properties/wuse-central/gallery-2.png", alt: "Wuse Central — home library and study" },
+      { src: "/images/properties/wuse-central/gallery-3.png", alt: "Wuse Central — kitchen overlooking the pool" },
+      { src: "/images/properties/wuse-central/gallery-4.png", alt: "Wuse Central — primary suite with pool view" },
+      { src: "/images/properties/wuse-central/gallery-5.png", alt: "Wuse Central — outdoor kitchen and dining deck" },
+    ],
     floorPlan: { src: "/images/properties/wuse-central/floorplan.jpg", alt: "Wuse Central floor plan" },
-    shortDescription: "Two bedrooms at the centre of Abuja — banks, restaurants, and the airport road, all minutes away.",
+    shortDescription: "Five bedrooms in the heart of Wuse, with a private pool and an outdoor kitchen built for entertaining.",
     longDescription: [
-      "Wuse puts you at Abuja's centre. Banks, restaurants, and the city's business rhythm are within a few blocks.",
-      "This is a compact two-bedroom apartment built for a fast-moving life — fitted kitchen, built-in wardrobes, and a balcony for your morning coffee before the day starts.",
-      "For buyers who'd rather be at the heart of things than out on the quiet edges. Secure building, on-site parking.",
+      "Wuse puts you at Abuja's centre, and this villa still finds room to breathe — a private pool, a covered outdoor kitchen, and a gated driveway with space for three cars.",
+      "Inside: a double-height library, a kitchen with two islands that opens onto the pool deck, and a primary suite that looks out over the water. Five bedrooms in total, six bathrooms, finished top to bottom.",
+      "For a buyer who wants villa space without leaving the centre of the city — minutes from the banks, restaurants, and the business district that make Wuse what it is.",
     ],
     featured: false,
   },
