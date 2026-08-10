@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Container from "@/components/container";
 import Gallery from "@/components/gallery";
 import SpecsStrip from "@/components/specs-strip";
-import PlaceholderTile from "@/components/placeholder-tile";
+import SmartImage from "@/components/smart-image";
 import Button from "@/components/button";
 import InquiryForm from "@/components/inquiry-form";
 import PropertyCard from "@/components/property-card";
@@ -114,9 +114,22 @@ export default async function PropertyDetailPage({ params }: { params: Promise<P
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div>
             <h2 className="font-display text-xl text-ink">Floor plan</h2>
-            <div className="relative mt-4 aspect-[3/2] overflow-hidden rounded-xl bg-sand">
-              <PlaceholderTile label="Floor plan" caption="Coming soon" className="absolute inset-0" />
-            </div>
+            <a
+              href={property.floorPlan.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative mt-4 block aspect-[3/2] overflow-hidden rounded-xl bg-sand"
+            >
+              <SmartImage
+                src={property.floorPlan.src}
+                alt={property.floorPlan.alt}
+                fill
+                sizes="(min-width: 768px) 570px, 100vw"
+                className="absolute inset-0 object-cover"
+                placeholderLabel="Floor plan"
+                placeholderCaption="Coming soon"
+              />
+            </a>
           </div>
           <div>
             <h2 className="font-display text-xl text-ink">Location</h2>

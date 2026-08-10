@@ -71,6 +71,8 @@ export const properties: Property[] = [
       { src: "/images/properties/jabi-waterview/gallery-4.png", alt: "Jabi Waterview — bedroom" },
       { src: "/images/properties/jabi-waterview/gallery-5.png", alt: "Jabi Waterview — bathroom" },
     ],
+    // NOTE: identical source file to Wuse Central's floor plan (same upload, two names) —
+    // published at Tomi's explicit direction. Replace with the correct distinct plan later.
     floorPlan: { src: "/images/properties/jabi-waterview/floorplan.jpg", alt: "Jabi Waterview floor plan" },
     shortDescription:
       "Three bedrooms minutes from Jabi Lake, close to schools, the mall, and the gym you'll actually use.",
@@ -110,7 +112,10 @@ export const properties: Property[] = [
       { src: "/images/properties/guzape-hill-house/gallery-4.png", alt: "Guzape Hill House — bedroom" },
       { src: "/images/properties/guzape-hill-house/gallery-5.png", alt: "Guzape Hill House — bathroom" },
     ],
-    floorPlan: { src: "/images/properties/guzape-hill-house/floorplan.jpg", alt: "Guzape Hill House floor plan" },
+    // NOTE: source file is a watermarked Dreamstime stock comp (image ID 354107454, © Hashir
+    // Hussain), not a licensed asset. Published at Tomi's explicit direction — replace with a
+    // licensed or custom-drawn floor plan before real launch.
+    floorPlan: { src: "/images/properties/guzape-hill-house/floorplan.webp", alt: "Guzape Hill House floor plan" },
     shortDescription:
       "Five bedrooms on the Guzape hillside, with panoramic views and the kind of privacy that's hard to find in the city.",
     longDescription: [
@@ -186,6 +191,8 @@ export const properties: Property[] = [
       { src: "/images/properties/wuse-central/gallery-4.png", alt: "Wuse Central — primary suite with pool view" },
       { src: "/images/properties/wuse-central/gallery-5.png", alt: "Wuse Central — outdoor kitchen and dining deck" },
     ],
+    // NOTE: identical source file to Jabi Waterview's floor plan (same upload, two names) —
+    // published at Tomi's explicit direction. Replace with the correct distinct plan later.
     floorPlan: { src: "/images/properties/wuse-central/floorplan.jpg", alt: "Wuse Central floor plan" },
     shortDescription: "Five bedrooms in the heart of Wuse, with a private pool and an outdoor kitchen built for entertaining.",
     longDescription: [
