@@ -4,6 +4,7 @@ import Container from "@/components/container";
 import Button from "@/components/button";
 import PropertyCard from "@/components/property-card";
 import SmartImage from "@/components/smart-image";
+import DiasporaBanner from "@/components/diaspora-banner";
 import TestimonialSlot from "@/components/testimonial-slot";
 import JournalPreview from "@/components/journal-preview";
 import { getFeaturedProperties, getSettings } from "@/lib/content";
@@ -69,17 +70,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section className="bg-sand py-16 md:py-20">
-        <Container className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="font-display text-2xl text-ink md:text-3xl">Buying from abroad?</h2>
-            <p className="mt-2 text-ink/70">You don&apos;t need to fly in to find your home.</p>
-          </div>
-          <Button href="/for-diaspora" variant="ink">
-            See how it works →
-          </Button>
-        </Container>
-      </section>
+      <DiasporaBanner />
 
       <TestimonialSlot />
       <JournalPreview />
