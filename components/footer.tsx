@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Container from "@/components/container";
+import AkaraPreferencesLink from "@/components/akara-preferences-link";
 import { getSettings } from "@/lib/content";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -78,6 +79,7 @@ export default function Footer() {
           <div className="flex gap-4">
             <Link href="/legal/privacy" className="hover:text-bone/80">Privacy</Link>
             <Link href="/legal/terms" className="hover:text-bone/80">Terms</Link>
+            <AkaraPreferencesLink />
           </div>
         </div>
       </Container>

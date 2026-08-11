@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
+import ConsentBanner from "@/components/consent-banner";
 import { getSettings } from "@/lib/content";
 
 const fraunces = Fraunces({
@@ -45,6 +46,7 @@ export default function RootLayout({
         <Nav whatsappNumber={settings.whatsappNumber} message={settings.defaultWhatsappMessage} />
         <main className="flex-1 pb-16 md:pb-0">{children}</main>
         <Footer />
+        <ConsentBanner />
         <Analytics />
       </body>
     </html>

@@ -1,12 +1,13 @@
 import Link from "next/link";
 
-type Variant = "clay" | "clay-outline" | "ink" | "ink-outline" | "whatsapp";
+type Variant = "clay" | "clay-outline" | "ink" | "ink-outline" | "bone-outline" | "whatsapp";
 
 const variantClasses: Record<Variant, string> = {
   clay: "bg-clay text-bone hover:bg-clay/90",
   "clay-outline": "border border-clay text-clay hover:bg-clay/10",
   ink: "bg-ink text-bone hover:bg-ink/90",
   "ink-outline": "border border-ink/25 text-ink hover:bg-ink/5",
+  "bone-outline": "border border-bone/30 text-bone hover:bg-bone/10",
   whatsapp: "bg-whatsapp text-white hover:bg-whatsapp/90",
 };
 
