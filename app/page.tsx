@@ -3,7 +3,7 @@ import Link from "next/link";
 import Container from "@/components/container";
 import Button from "@/components/button";
 import PropertyCard from "@/components/property-card";
-import PlaceholderTile from "@/components/placeholder-tile";
+import SmartImage from "@/components/smart-image";
 import TestimonialSlot from "@/components/testimonial-slot";
 import JournalPreview from "@/components/journal-preview";
 import { getFeaturedProperties, getSettings } from "@/lib/content";
@@ -96,7 +96,14 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="relative block aspect-square overflow-hidden rounded-lg bg-sand"
               >
-                <PlaceholderTile caption={`Post ${i + 1}`} className="absolute inset-0" />
+                <SmartImage
+                  src={post.image.src}
+                  alt={post.image.alt}
+                  fill
+                  sizes="(min-width: 640px) 200px, 33vw"
+                  className="absolute inset-0 object-cover"
+                  placeholderCaption={`Post ${i + 1}`}
+                />
               </a>
             ))}
           </div>
