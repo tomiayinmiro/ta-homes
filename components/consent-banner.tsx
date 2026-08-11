@@ -77,7 +77,7 @@ export default function ConsentBanner() {
       <div className="w-full max-w-md rounded-2xl border border-bone/10 bg-ink p-6 text-bone shadow-2xl sm:p-8">
         {view === "banner" ? (
           <>
-            <h2 className="font-display text-xl">A note about akara</h2>
+            <h2 className="font-display text-xl">A note about this site</h2>
             <p className="mt-3 text-sm leading-relaxed text-bone/75">
               This site uses akara to keep things running smoothly and to understand how it&apos;s used. Accept
               all, reject all, or choose what you&apos;re comfortable with.
