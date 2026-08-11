@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Container from "@/components/container";
 import Button from "@/components/button";
+import DiasporaHero from "@/components/diaspora-hero";
 import PropertyCard from "@/components/property-card";
 import FaqAccordion from "@/components/faq-accordion";
 import TestimonialSlot from "@/components/testimonial-slot";
@@ -44,18 +45,7 @@ export default function ForDiasporaPage() {
 
   return (
     <div>
-      <section className="bg-ink py-20 text-bone md:py-28">
-        <Container className="max-w-2xl">
-          <p className="label-caps text-xs text-brass">For diaspora buyers</p>
-          <h1 className="mt-4 font-display text-3xl leading-tight md:text-5xl">
-            Buying a home in Abuja from London, Houston, or anywhere.
-          </h1>
-          <p className="mt-4 text-bone/75">
-            You don&apos;t need to fly in to find your home. We handle every step — Tomi personally walks you
-            through, from first video call to keys in hand.
-          </p>
-        </Container>
-      </section>
+      <DiasporaHero />
 
       <section className="py-16 md:py-20">
         <Container>
