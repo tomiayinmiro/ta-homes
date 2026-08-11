@@ -44,7 +44,7 @@ export default function Gallery({ images }: { images: ImageAsset[] }) {
                     src={img.src}
                     alt={img.alt}
                     fill
-                    sizes="120px"
+                    sizes="(min-width: 1024px) 220px, 20vw"
                     className="absolute inset-0 object-cover"
                     placeholderCaption={`Photo ${i + 2}`}
                   />

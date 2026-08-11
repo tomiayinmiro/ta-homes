@@ -100,7 +100,7 @@ export default function HomePage() {
                   src={post.image.src}
                   alt={post.image.alt}
                   fill
-                  sizes="(min-width: 640px) 200px, 33vw"
+                  sizes="(min-width: 1200px) 380px, 33vw"
                   className="absolute inset-0 object-cover"
                   placeholderCaption={`Post ${i + 1}`}
                 />
