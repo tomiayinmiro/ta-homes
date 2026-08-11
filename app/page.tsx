@@ -1,9 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/container";
-import Button from "@/components/button";
 import PropertyCard from "@/components/property-card";
 import SmartImage from "@/components/smart-image";
+import Hero from "@/components/hero";
 import DiasporaBanner from "@/components/diaspora-banner";
 import TestimonialSlot from "@/components/testimonial-slot";
 import JournalPreview from "@/components/journal-preview";
@@ -15,32 +14,7 @@ export default function HomePage() {
 
   return (
     <div>
-      <section className="relative flex min-h-[85vh] items-end overflow-hidden">
-        <Image
-          src="/images/hero/hero.jpg"
-          alt="A TA Homes property at dusk"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
-        <Container className="relative pb-16 pt-32 text-bone md:pb-24">
-          <p className="label-caps text-xs text-bone/70">Abuja, Nigeria</p>
-          <h1 className="mt-4 max-w-2xl font-display text-4xl leading-tight md:text-6xl">
-            Homes to come home to.
-          </h1>
-          <p className="mt-4 max-w-md text-bone/80">
-            Completed apartments and luxury villas in Abuja, built for families settling down and for Nigerians
-            coming home from abroad.
-          </p>
-          <div className="mt-8">
-            <Button href="/properties" variant="clay">
-              See current homes →
-            </Button>
-          </div>
-        </Container>
-      </section>
+      <Hero />
 
       <section className="py-16 md:py-20">
         <Container>
