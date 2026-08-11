@@ -4,7 +4,9 @@ export const journalPosts: JournalPost[] = [
   {
     title: "Buying a home in Abuja without flying in",
     slug: "buying-a-home-in-abuja-without-flying-in",
-    coverImage: { src: "/images/journal/journal-1.jpg", alt: "A living room in a TA Homes property, lit by afternoon sun" },
+    // NOTE: aerial photo of an existing Abuja development, source/rights unconfirmed —
+    // published at Tomi's explicit direction. Replace with owned photography if unlicensed.
+    coverImage: { src: "/images/journal/journal-1.webp", alt: "An aerial view of a residential development in Abuja" },
     publishDate: "2026-07-15",
     excerpt:
       "Most of our diaspora buyers never see the house in person until they land with the keys. Here's what that process actually looks like.",
@@ -18,7 +20,10 @@ export const journalPosts: JournalPost[] = [
   {
     title: "Why Katampe is Abuja's quietest new address",
     slug: "why-katampe-is-abujas-quietest-new-address",
-    coverImage: { src: "/images/journal/journal-2.jpg", alt: "A hillside street in Katampe, Abuja, at golden hour" },
+    // NOTE: source image has a "Katampe Extension" title card baked in, consistent with a
+    // screenshot from a third party's drone-tour video rather than TA Homes' own footage —
+    // published at Tomi's explicit direction. Replace with owned photography if unlicensed.
+    coverImage: { src: "/images/journal/journal-2.jpg", alt: "An aerial view of the Katampe Extension area, Abuja" },
     publishDate: "2026-06-02",
     excerpt:
       "Katampe doesn't announce itself. That's exactly why young families and returning professionals keep choosing it.",

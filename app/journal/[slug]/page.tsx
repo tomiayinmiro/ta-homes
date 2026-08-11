@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Container from "@/components/container";
-import PlaceholderTile from "@/components/placeholder-tile";
+import SmartImage from "@/components/smart-image";
 import { getJournalPosts, getJournalPostBySlug } from "@/lib/content";
 
 type Params = { slug: string };
@@ -34,7 +34,15 @@ export default async function JournalPostPage({ params }: { params: Promise<Para
         <h1 className="mt-3 font-display text-3xl leading-tight text-ink md:text-4xl">{post.title}</h1>
 
         <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-xl bg-sand">
-          <PlaceholderTile label={post.title} className="absolute inset-0" />
+          <SmartImage
+            src={post.coverImage.src}
+            alt={post.coverImage.alt}
+            fill
+            priority
+            sizes="(min-width: 640px) 640px, 100vw"
+            className="absolute inset-0 object-cover"
+            placeholderLabel={post.title}
+          />
         </div>
 
         <div className="mt-10 space-y-6 text-[18px] leading-[1.7] text-ink/80">

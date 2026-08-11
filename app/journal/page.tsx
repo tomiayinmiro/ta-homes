@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/container";
-import PlaceholderTile from "@/components/placeholder-tile";
+import SmartImage from "@/components/smart-image";
 import { getJournalPosts } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -24,7 +24,14 @@ export default function JournalIndexPage() {
             className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:gap-8"
           >
             <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl bg-sand sm:w-56">
-              <PlaceholderTile label={post.title} className="absolute inset-0" />
+              <SmartImage
+                src={post.coverImage.src}
+                alt={post.coverImage.alt}
+                fill
+                sizes="(min-width: 640px) 224px, 100vw"
+                className="absolute inset-0 object-cover"
+                placeholderLabel={post.title}
+              />
             </div>
             <div>
               <p className="label-caps text-xs text-ink/45">
